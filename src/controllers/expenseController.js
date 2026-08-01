@@ -56,6 +56,27 @@ async function addExpense(req, res) {
   }
 }
 
+async function getAllExpenses(req, res) {
+  try {
+    const expenses = await expenseService.getAllExpenses();
+
+    return res.status(200).json({
+      success: true,
+      count: expenses.length,
+      data: expenses,
+    });
+
+  } catch (error) {
+    console.error(error);
+
+    return res.status(500).json({
+      success: false,
+      message: "Internal Server Error",
+    });
+  }
+}
+
 module.exports = {
   addExpense,
+  getAllExpenses,
 };

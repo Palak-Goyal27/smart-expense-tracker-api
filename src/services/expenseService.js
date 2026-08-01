@@ -16,6 +16,12 @@ async function addExpense(expenseData) {
   return newExpense;
 }
 
+async function getAllExpenses() {
+  const expenses = await readExpenses();
+  return expenses;
+}
+
 module.exports = {
   addExpense,
+  getAllExpenses,
 };
