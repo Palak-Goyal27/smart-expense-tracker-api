@@ -8,11 +8,10 @@ app.use(express.json());
 
 app.use("/expenses", expenseRoutes);
 
-// Temporary Home Route
 app.get("/", (req, res) => {
-  res.json({
+  res.status(200).json({
     success: true,
-    message: "Welcome to Smart Expense Tracker API"
+    message: "Smart Expense Tracker API is running",
   });
 });
 
