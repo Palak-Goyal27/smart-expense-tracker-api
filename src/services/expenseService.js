@@ -28,7 +28,7 @@ async function getExpensesByCategory(category) {
 
   return expenses.filter(
     (expense) =>
-      expense.category.toLowerCase() === category.toLowerCase()
+      expense.category?.toLowerCase() === category.toLowerCase()
   );
 }
 
@@ -50,9 +50,27 @@ async function getExpenseSummary(category) {
   return total;
 }
 
+async function deleteExpense(id) {
+  const expenses = await readExpenses();
+
+  const updatedExpenses = expenses.filter(
+    (expense) => expense.id !== id
+  );
+
+  // Check if expense exists
+  if (updatedExpenses.length === expenses.length) {
+    return null;
+  }
+
+  await writeExpenses(updatedExpenses);
+
+  return true;
+}
+
 module.exports = {
   addExpense,
   getAllExpenses,
   getExpensesByCategory,
   getExpenseSummary,
+  deleteExpense,
 };

@@ -12,10 +12,15 @@ async function addExpense(req, res) {
       });
     }
 
-    if (amount === undefined || amount <= 0) {
+    if (
+  amount === undefined ||
+  typeof amount !== "number" ||
+  amount <= 0
+       ) 
+    {
       return res.status(400).json({
         success: false,
-        message: "Amount must be greater than 0",
+        message: "Amount must be a positive number",
       });
     }
 
@@ -103,8 +108,37 @@ async function getExpenseSummary(req, res) {
   }
 }
 
+async function deleteExpense(req, res) {
+  try {
+    const { id } = req.params;
+
+    const deleted = await expenseService.deleteExpense(id);
+
+    if (!deleted) {
+      return res.status(404).json({
+        success: false,
+        message: "Expense not found",
+      });
+    }
+
+    return res.status(200).json({
+      success: true,
+      message: "Expense deleted successfully",
+    });
+
+  } catch (error) {
+    console.error(error);
+
+    return res.status(500).json({
+      success: false,
+      message: "Internal Server Error",
+    });
+  }
+}
+
 module.exports = {
   addExpense,
   getAllExpenses,
   getExpenseSummary,
+  deleteExpense,
 };

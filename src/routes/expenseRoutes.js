@@ -9,4 +9,6 @@ router.get("/summary", expenseController.getExpenseSummary);
 
 router.get("/", expenseController.getAllExpenses);
 
+router.delete("/:id", expenseController.deleteExpense);
+
 module.exports = router;
