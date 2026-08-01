@@ -1,16 +1,37 @@
 [
   {
-    "id": "993c87a0-03a5-4ec1-b376-9b54c1c96158",
+    "id": "1",
     "title": "Pizza",
     "amount": 350,
     "category": "Food",
     "date": "2026-08-01"
   },
   {
-    "id": "de8e5382-baed-4dff-a048-e981507c58e5",
+    "id": "2",
     "title": "Burger",
     "amount": 250,
     "category": "Food",
+    "date": "2026-08-01"
+  },
+  {
+    "id": "3",
+    "title": "Uber",
+    "amount": 150,
+    "category": "Travel",
+    "date": "2026-08-01"
+  },
+  {
+    "id": "4",
+    "title": "Netflix",
+    "amount": 499,
+    "category": "Entertainment",
+    "date": "2026-08-01"
+  },
+  {
+    "id": "5",
+    "title": "Electricity Bill",
+    "amount": 1200,
+    "category": "Utilities",
     "date": "2026-08-01"
   }
 ]
