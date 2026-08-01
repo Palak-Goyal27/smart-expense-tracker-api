@@ -1,0 +1,16 @@
+[
+  {
+    "id": "993c87a0-03a5-4ec1-b376-9b54c1c96158",
+    "title": "Pizza",
+    "amount": 350,
+    "category": "Food",
+    "date": "2026-08-01"
+  },
+  {
+    "id": "de8e5382-baed-4dff-a048-e981507c58e5",
+    "title": "Burger",
+    "amount": 250,
+    "category": "Food",
+    "date": "2026-08-01"
+  }
+]
