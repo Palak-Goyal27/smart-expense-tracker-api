@@ -91,6 +91,28 @@ npm start
 
 ---
 
+## Live API
+
+The API is deployed on Render.
+
+**Base URL:**
+
+https://smart-expense-tracker-api-60e5.onrender.com
+
+---
+
+## Available Endpoints
+
+| Method | Endpoint | Description |
+|--------|----------|-------------|
+| GET | `/` | Health check |
+| POST | `/expenses` | Add a new expense |
+| GET | `/expenses` | Get all expenses |
+| GET | `/expenses?category=Food` | Filter expenses by category |
+| GET | `/expenses/summary` | Get total expenses |
+| GET | `/expenses/summary?category=Food` | Get category-wise total |
+| DELETE | `/expenses/:id` | Delete an expense |
+
 ## Running Tests
 
 ```bash
