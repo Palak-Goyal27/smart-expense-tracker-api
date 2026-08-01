@@ -5,14 +5,14 @@ async function addExpense(req, res) {
     const { title, amount, category, date } = req.body;
 
     // Validation
-    if (!title || !title.trim()) {  // check if title is empty or not
+    if (!title || !title.trim()) {
       return res.status(400).json({
         success: false,
         message: "Title is required",
       });
     }
 
-    if (amount === undefined || amount <= 0) { // check if amount is empty or not
+    if (amount === undefined || amount <= 0) {
       return res.status(400).json({
         success: false,
         message: "Amount must be greater than 0",
@@ -45,7 +45,6 @@ async function addExpense(req, res) {
       message: "Expense added successfully",
       data: newExpense,
     });
-
   } catch (error) {
     console.error(error);
 
@@ -58,14 +57,42 @@ async function addExpense(req, res) {
 
 async function getAllExpenses(req, res) {
   try {
-    const expenses = await expenseService.getAllExpenses();
+    const { category } = req.query;
+
+    let expenses;
+
+    if (category) {
+      expenses = await expenseService.getExpensesByCategory(category);
+    } else {
+      expenses = await expenseService.getAllExpenses();
+    }
 
     return res.status(200).json({
       success: true,
       count: expenses.length,
       data: expenses,
     });
+  } catch (error) {
+    console.error(error);
 
+    return res.status(500).json({
+      success: false,
+      message: "Internal Server Error",
+    });
+  }
+}
+
+async function getExpenseSummary(req, res) {
+  try {
+    const { category } = req.query;
+
+    const total = await expenseService.getExpenseSummary(category);
+
+    return res.status(200).json({
+      success: true,
+      category: category || "All",
+      total,
+    });
   } catch (error) {
     console.error(error);
 
@@ -79,4 +106,5 @@ async function getAllExpenses(req, res) {
 module.exports = {
   addExpense,
   getAllExpenses,
+  getExpenseSummary,
 };

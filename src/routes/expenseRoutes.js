@@ -5,6 +5,8 @@ const expenseController = require("../controllers/expenseController");
 
 router.post("/", expenseController.addExpense);
 
+router.get("/summary", expenseController.getExpenseSummary);
+
 router.get("/", expenseController.getAllExpenses);
 
 module.exports = router;
